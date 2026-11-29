@@ -7,6 +7,7 @@ import json
 from vllm.distributed.kv_transfer.kv_connector.v1.offloading.canonical_mapping import (
     canonical_format_id,
 )
+from vllm.v1.kv_cache_layout import KVCacheLayout
 from vllm.v1.kv_offload.base import (
     OffloadingSpec,
     OffloadKey,
@@ -80,6 +81,7 @@ class FileMapper:
         offloading_spec: OffloadingSpec,
         blocks_per_file: int = 1,
         parallel_agnostic: bool = False,
+        direct_fs: bool = False,
     ) -> "FileMapper":
         """Build a FileMapper from an OffloadingSpec."""
         config = offloading_spec.config
@@ -90,6 +92,16 @@ class FileMapper:
             }
             for group in config.groups
         ]
+        if direct_fs and not (
+            config.kv_cache_layout
+            and KVCacheLayout[config.kv_cache_layout].is_block_outermost
+        ):
+            for fields, group in zip(kv_cache_groups, config.groups):
+                if group.mixed_layer_page_sizes:
+                    # Older direct files may contain overlapping layer pages.
+                    fields["direct_layer_page_sizes"] = list(
+                        group.mixed_layer_page_sizes
+                    )
         parallel = config.parallel
         canonical_format = None
         if config.canonical_layout:

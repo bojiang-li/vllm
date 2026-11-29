@@ -2,12 +2,12 @@
 # SPDX-FileCopyrightText: Copyright contributors to the vLLM project
 """Tests for translating vLLM cache metadata to native offloading config."""
 
+from dataclasses import replace
 from typing import Any, cast
 from unittest.mock import MagicMock, patch
 
 import pytest
 import torch
-
 from tests.v1.kv_connector.unit.offloading_connector.utils import (
     MockOffloadingSpec,
     make_kv_cache_group,
@@ -43,6 +43,7 @@ from vllm.v1.kv_cache_interface import (
     MLAAttentionSpec,
 )
 from vllm.v1.kv_offload.file_mapper import FileMapper
+from vllm.v1.kv_offload.fs.spec import FSOffloadingSpec
 from vllm.v1.kv_offload.tiering.spec import TieringOffloadingSpec
 
 
@@ -163,6 +164,31 @@ def _full_attention_spec(block_size: int = 16) -> AttentionSpec:
         head_size=128,
         dtype=torch.float32,
     )
+
+
+@pytest.mark.parametrize(
+    "layout, second_head_size, shares_existing_directory",
+    [("LBHNC", 128, True), ("LBHNC", 64, False), ("BLHNC", 64, True)],
+)
+def test_direct_fs_namespace_for_mixed_pages(
+    tmp_path, layout, second_head_size, shares_existing_directory
+):
+    config = _make_vllm_config(extra_config={"root_dir": str(tmp_path)})
+    config.cache_config.kv_cache_layout = layout
+    large = _full_attention_spec()
+    small = replace(large, head_size=second_head_size, head_size_v=second_head_size)
+    caches = KVCacheConfig(
+        num_blocks=16,
+        kv_cache_tensors=[],
+        kv_cache_groups=[
+            make_kv_cache_group_from_specs({"layer0": large, "layer1": small})
+        ],
+    )
+    fs = FSOffloadingSpec(build_offloading_config(config, caches))
+    previous = FileMapper.from_offloading_spec(
+        str(tmp_path), fs, parallel_agnostic=True
+    )
+    assert (fs.file_mapper.base_path == previous.base_path) == shares_existing_directory
 
 
 def _mla_spec(

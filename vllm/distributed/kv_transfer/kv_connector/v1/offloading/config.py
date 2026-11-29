@@ -20,6 +20,7 @@ from vllm.v1.kv_cache_interface import (
     AttentionSpec,
     KVCacheGroupRole,
     KVCacheSpec,
+    MambaSpec,
     MLAAttentionSpec,
 )
 from vllm.v1.kv_offload.config import (
@@ -70,6 +71,16 @@ def get_sliding_window_size_in_chunks(
 
     assert issubclass(kv_cache_group.manager_cls, FullAttentionManager)
     return None
+
+
+def _mixed_layer_page_sizes(group: "KVCacheGroup") -> tuple[int, ...]:
+    sizes = tuple(
+        spec.real_page_size_bytes
+        if isinstance(spec, (AttentionSpec, MambaSpec))
+        else spec.page_size_bytes
+        for spec in group.kv_cache_specs.values()
+    )
+    return sizes if len(set(sizes)) > 1 else ()
 
 
 def build_offloading_config(
@@ -148,6 +159,7 @@ def build_offloading_config(
             group_id=group_id,
             tokens_per_block=tokens_per_block,
             layer_names=tuple(group.layer_names),
+            mixed_layer_page_sizes=_mixed_layer_page_sizes(group),
             sliding_window_size_in_chunks=get_sliding_window_size_in_chunks(
                 group, tokens_per_block * blocks_per_chunk
             ),
