@@ -1,0 +1,390 @@
+{
+  "candidate": {
+    "container_exit": 1,
+    "events": [
+      {
+        "event": "before",
+        "mmap": {
+          "counters": {
+            "15": 2.0,
+            "16": 1.0
+          },
+          "gauges": {
+            "15": 2.0,
+            "16": 1.0
+          }
+        },
+        "peer_pid": 16,
+        "prometheus": {
+          "vllm:websocket_connections_active": 3.0,
+          "vllm:websocket_connections_total": 3.0
+        },
+        "seconds": 0.0395,
+        "target_pid": 15,
+        "titles": {
+          "15": "VLLM::APIServer_0",
+          "16": "VLLM::APIServer_1"
+        }
+      },
+      {
+        "event": "transition",
+        "mmap": {
+          "counters": {
+            "15": 2.0,
+            "16": 1.0
+          },
+          "gauges": {
+            "15": 2.0,
+            "16": 1.0
+          }
+        },
+        "peer_alive": true,
+        "seconds": 0.0398,
+        "target_alive": true
+      },
+      {
+        "event": "transition",
+        "mmap": {
+          "counters": {
+            "15": 2.0,
+            "16": 1.0
+          },
+          "gauges": {
+            "16": 1.0
+          }
+        },
+        "peer_alive": true,
+        "seconds": 0.0811,
+        "target_alive": true
+      },
+      {
+        "event": "transition",
+        "mmap": {
+          "counters": {
+            "15": 2.0,
+            "16": 1.0
+          },
+          "gauges": {
+            "16": 1.0
+          }
+        },
+        "peer_alive": true,
+        "seconds": 0.2428,
+        "target_alive": false
+      },
+      {
+        "event": "after_exit",
+        "mmap": {
+          "counters": {
+            "15": 2.0,
+            "16": 1.0
+          },
+          "gauges": {
+            "16": 1.0
+          }
+        },
+        "peer_alive": true,
+        "peer_native_websocket_pong": true,
+        "prometheus": {
+          "vllm:websocket_connections_active": 1.0,
+          "vllm:websocket_connections_total": 3.0
+        },
+        "seconds": 0.2469,
+        "target_absent": true
+      },
+      {
+        "event": "peer_new_session_and_release",
+        "mmap": {
+          "counters": {
+            "15": 2.0,
+            "16": 2.0
+          },
+          "gauges": {
+            "16": 0.0
+          }
+        },
+        "peer_alive": true,
+        "prometheus": {
+          "vllm:websocket_connections_active": 0.0,
+          "vllm:websocket_connections_total": 4.0
+        },
+        "reopened_was_accepted": true,
+        "seconds": 0.2542
+      },
+      {
+        "event": "verified",
+        "mode": "candidate",
+        "seconds": 0.2542
+      }
+    ],
+    "supervisor_message": "Process ApiServer_0 (PID: 15) died with exit code None",
+    "supervisor_scope": "after SIGTERM to one API worker with accepted realtime connections"
+  },
+  "image": "vllm/vllm-openai-cpu@sha256:55e3a9470a5f3cc35505bba441bff8984ac605949a11b96790140160186ba455",
+  "main": "f0f2effc1143f3f24653534018e27dd9ed0f7377",
+  "manager": {
+    "container_exit": 1,
+    "events": [
+      {
+        "event": "before",
+        "mmap": {
+          "counters": {
+            "23": 2.0,
+            "24": 1.0
+          },
+          "gauges": {
+            "23": 2.0,
+            "24": 1.0
+          }
+        },
+        "peer_pid": 24,
+        "prometheus": {
+          "vllm:websocket_connections_active": 3.0,
+          "vllm:websocket_connections_total": 3.0
+        },
+        "seconds": 13.0694,
+        "target_pid": 23,
+        "titles": {
+          "23": "VLLM::APIServer_0",
+          "24": "VLLM::APIServer_1"
+        }
+      },
+      {
+        "event": "transition",
+        "mmap": {
+          "counters": {
+            "23": 2.0,
+            "24": 1.0
+          },
+          "gauges": {
+            "23": 2.0,
+            "24": 1.0
+          }
+        },
+        "peer_alive": true,
+        "seconds": 13.0696,
+        "target_alive": true
+      },
+      {
+        "event": "transition",
+        "mmap": {
+          "counters": {
+            "23": 2.0,
+            "24": 1.0
+          },
+          "gauges": {
+            "24": 1.0
+          }
+        },
+        "peer_alive": true,
+        "seconds": 13.1104,
+        "target_alive": true
+      },
+      {
+        "event": "transition",
+        "mmap": {
+          "counters": {
+            "23": 2.0,
+            "24": 1.0
+          },
+          "gauges": {
+            "24": 1.0
+          }
+        },
+        "peer_alive": true,
+        "seconds": 13.2723,
+        "target_alive": false
+      },
+      {
+        "event": "after_exit",
+        "mmap": {
+          "counters": {
+            "23": 2.0,
+            "24": 1.0
+          },
+          "gauges": {
+            "24": 1.0
+          }
+        },
+        "peer_alive": true,
+        "peer_native_websocket_pong": true,
+        "prometheus": {
+          "vllm:websocket_connections_active": 1.0,
+          "vllm:websocket_connections_total": 3.0
+        },
+        "seconds": 13.2763,
+        "target_absent": true
+      },
+      {
+        "event": "peer_new_session_and_release",
+        "mmap": {
+          "counters": {
+            "23": 2.0,
+            "24": 2.0
+          },
+          "gauges": {
+            "24": 0.0
+          }
+        },
+        "peer_alive": true,
+        "prometheus": {
+          "vllm:websocket_connections_active": 0.0,
+          "vllm:websocket_connections_total": 4.0
+        },
+        "reopened_was_accepted": true,
+        "seconds": 13.2834
+      },
+      {
+        "event": "supervisor_kept_peer",
+        "peer_alive": true,
+        "prometheus": {
+          "vllm:websocket_connections_active": 0.0,
+          "vllm:websocket_connections_total": 4.0
+        },
+        "seconds": 23.2989
+      },
+      {
+        "body": "{\"text\":\"One, two, three.\",\"usage\":{\"type\":\"duration\",\"seconds\":2}}",
+        "event": "peer_transcription",
+        "seconds": 23.7181,
+        "status": 200
+      },
+      {
+        "event": "verified",
+        "mode": "manager",
+        "seconds": 23.7182
+      }
+    ],
+    "supervisor_message": "Process ApiServer_1 (PID: 24) died with exit code -9",
+    "supervisor_scope": "after explicit SIGKILL of the remaining isolated API worker"
+  },
+  "model": "Qwen/Qwen3-ASR-0.6B@5eb144179a02acc5e5ba31e748d22b0cf3e303b0",
+  "runtime": "vllm=0.35.0rc1.dev111+g3d7020db2.cpu torch=2.14.0+cpu prometheus-client=0.26.0 websockets=17.4",
+  "stock": {
+    "container_exit": 1,
+    "events": [
+      {
+        "event": "before",
+        "mmap": {
+          "counters": {
+            "19": 1.0,
+            "20": 2.0
+          },
+          "gauges": {
+            "19": 1.0,
+            "20": 2.0
+          }
+        },
+        "peer_pid": 19,
+        "prometheus": {
+          "vllm:websocket_connections_active": 3.0,
+          "vllm:websocket_connections_total": 3.0
+        },
+        "seconds": 0.0415,
+        "target_pid": 20,
+        "titles": {
+          "19": "VLLM::APIServer_0",
+          "20": "VLLM::APIServer_1"
+        }
+      },
+      {
+        "event": "transition",
+        "mmap": {
+          "counters": {
+            "19": 1.0,
+            "20": 2.0
+          },
+          "gauges": {
+            "19": 1.0,
+            "20": 2.0
+          }
+        },
+        "peer_alive": true,
+        "seconds": 0.0418,
+        "target_alive": true
+      },
+      {
+        "event": "transition",
+        "mmap": {
+          "counters": {
+            "19": 1.0,
+            "20": 2.0
+          },
+          "gauges": {
+            "19": 1.0,
+            "20": 0.0
+          }
+        },
+        "peer_alive": true,
+        "seconds": 0.0829,
+        "target_alive": true
+      },
+      {
+        "event": "transition",
+        "mmap": {
+          "counters": {
+            "19": 1.0,
+            "20": 2.0
+          },
+          "gauges": {
+            "19": 1.0,
+            "20": 0.0
+          }
+        },
+        "peer_alive": true,
+        "seconds": 0.2449,
+        "target_alive": false
+      },
+      {
+        "event": "after_exit",
+        "mmap": {
+          "counters": {
+            "19": 1.0,
+            "20": 2.0
+          },
+          "gauges": {
+            "19": 1.0,
+            "20": 0.0
+          }
+        },
+        "peer_alive": true,
+        "peer_native_websocket_pong": true,
+        "prometheus": {
+          "vllm:websocket_connections_active": 1.0,
+          "vllm:websocket_connections_total": 3.0
+        },
+        "seconds": 0.249,
+        "target_absent": true
+      },
+      {
+        "event": "peer_new_session_and_release",
+        "mmap": {
+          "counters": {
+            "19": 2.0,
+            "20": 2.0
+          },
+          "gauges": {
+            "19": 0.0,
+            "20": 0.0
+          }
+        },
+        "peer_alive": true,
+        "prometheus": {
+          "vllm:websocket_connections_active": 0.0,
+          "vllm:websocket_connections_total": 4.0
+        },
+        "reopened_was_accepted": true,
+        "seconds": 0.2562
+      },
+      {
+        "event": "verified",
+        "mode": "stock",
+        "seconds": 0.2562
+      }
+    ],
+    "supervisor_message": "Process ApiServer_1 (PID: 20) died with exit code None",
+    "supervisor_scope": "after SIGTERM to one API worker with accepted realtime connections"
+  },
+  "unit_baseline": "2 failed, 32 deselected, 1 warning in 2.67s",
+  "unit_candidate": "34 passed, 1 warning in 20.36s"
+}
