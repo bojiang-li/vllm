@@ -27,3 +27,5 @@ python3 /job/long_request.py myrun near_limit
 ```
 
 The JSON includes ready time, the sampled minimum available host memory and the text returned by each completed request. The summary omits raw startup logs.
+
+See the [paired LongBench v2 tasks](longbench-v2/README.md) for full-document, capped and question-only inputs.
