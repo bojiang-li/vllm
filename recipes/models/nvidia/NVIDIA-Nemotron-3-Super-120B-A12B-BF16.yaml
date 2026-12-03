@@ -4,7 +4,7 @@ meta:
   provider: "NVIDIA"
   description: "NVIDIA Nemotron-3-Super Mamba-hybrid latent-MoE (~120B total / ~12B active) with BF16, FP8, and NVFP4 variants"
   date_added: 2026-04-28
-  date_updated: 2026-10-08
+  date_updated: 2026-12-03
   tasks:
     - text
   related_recipes:
@@ -124,6 +124,50 @@ kv_offload_support:
 hardware_overrides: {}
 
 strategy_overrides: {}
+
+presets:
+  spark_fs_64k:
+    label: "64K filesystem prefix cache"
+    hardware: dgx_spark_gb10
+    strategy: single_node_tp
+    variants: [nvfp4]
+    description: "Reuse long prefixes across server restarts on one GB10 with a 2 GiB CPU staging tier and a 3 GiB device KV cache."
+    source:
+      label: "DGX Spark filesystem cache validation"
+      href: "https://github.com/bojiang-li/recipes/tree/ee224918a0c989ef46aa74a3a0fa89da1d9597ba/experiments/gb10-nemotron120b-fs"
+    image:
+      vllm: "vllm/vllm-openai@sha256:e40eb98263fa13418dda684147d73e8ec4a2b0e056a37e955dc189cd1b11dd16"
+      model_revision: "ff433f5493e25d631c9f12b5d55c674229923d02"
+    select:
+      kv_offload: offloading_fs
+      features: { spec_decoding: false, long_context: false }
+    args:
+      - "--revision"
+      - "ff433f5493e25d631c9f12b5d55c674229923d02"
+      - "--enforce-eager"
+      - "--max-num-seqs"
+      - "2"
+      - "--max-model-len"
+      - "65536"
+      - "--kv-cache-memory-bytes"
+      - "3221225472"
+      - "--moe-backend"
+      - "marlin"
+      - "--kv-cache-dtype"
+      - "fp8"
+      - "--mamba-ssm-cache-dtype"
+      - "float16"
+    json_args:
+      --kv-transfer-config:
+        OffloadingConnector:
+          kv_connector_extra_config: { cpu_bytes_to_use: 2147483648, blocks_per_chunk: 1 }
+    runbook: |
+      Keep `/mnt/kv_cache` on the same persistent filesystem when recreating
+      the container. Reuse the model revision and the filesystem tier's
+      `PYTHONHASHSEED=0` so the new process can match stored blocks.
+      One block per chunk lets the tier restore prefixes at the model's
+      4,224-token page boundaries. With a 54,913-token prompt, a fresh
+      server reused 54,912 external tokens on the tested GB10.
 
 guide: |
   ## Overview
