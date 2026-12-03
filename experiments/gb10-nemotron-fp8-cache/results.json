@@ -1,0 +1,1541 @@
+{
+  "base_prompt_sha256": "644845b63ad33f1f9d5e535ea6acd285b1b5b6891f94c5362b3d9c171b36daa6",
+  "current_stack": {
+    "cuda_libraries": {
+      "nvidia-cublas": "13.1.1.3",
+      "nvidia-cuda-runtime": "13.0.96",
+      "nvidia-cudnn-cu13": "9.24.0.43",
+      "nvidia-cudnn-frontend": "1.33.0"
+    },
+    "installed_source_sha256": {
+      "model_executor/warmup/flashinfer_autotune_cache.py": "dcdf90dbebe2918e7c5136abc8f0068212e873e31d405f18329c666a65dc8cf8",
+      "model_executor/warmup/kernel_warmup.py": "d1862c111c1a08a8c1a98157164d82301b99705b3993f751abbc2c854146ffcb"
+    },
+    "legacy_control_edits": [
+      "return False in use_flashinfer_autotune_v2"
+    ],
+    "versions": {
+      "flashinfer-python": "0.7.6",
+      "torch": "2.14.0",
+      "vllm": "0.35.0rc1.dev111+g3d7020db2"
+    }
+  },
+  "hardware": {
+    "compute_capability": "12.1",
+    "cpu_affinity": "5-9,15-19",
+    "driver": "580.178.04",
+    "gpu": "NVIDIA GB10",
+    "gpu_count": 1
+  },
+  "historical_stack": {
+    "cudnn": "9.20.0.48",
+    "flashinfer-python": "0.6.16.post3",
+    "torch": "2.13.0+cu130",
+    "vllm": "0.28.0"
+  },
+  "images": {
+    "historical": "vllm/vllm-openai@sha256:2a7cde230b59f3ce6cab33dd245ba6bee41aa87b38c9fe84f966ff24016813ce",
+    "nightly": "vllm/vllm-openai@sha256:41c40704f3e16e5a384c467481cad06dd134a757d393a38bc6c19a3d006da531"
+  },
+  "legacy_files": {
+    "tune/14862426a3e207bd0736a82185965b1f2402aadac21fdc77fe9226af0abba8ab/autotune_configs_dp0_rank0.json": {
+      "entry_count": 42,
+      "small_m_input_projection": {
+        "('fp8_gemm', 'CudnnFp8GemmRunner', ((1, 1, 2688), (1, 2688, 10304), (), (), (1, -1, 10304), (-1,)), (torch.float8_e4m3fn, torch.float8_e4m3fn, torch.bfloat16))": [
+          "CudnnFp8GemmRunner",
+          [
+            10,
+            [
+              [
+                12,
+                20
+              ]
+            ]
+          ],
+          [
+            "cuda_graph_profile_replays",
+            null,
+            "l2_cache_policy",
+            "hot"
+          ],
+          {
+            "candidate_keys": [
+              "('CublasFp8GemmRunner', (torch.float8_e4m3fn, torch.float8_e4m3fn, torch.bfloat16))",
+              "('CudnnFp8GemmRunner', (torch.float8_e4m3fn, torch.float8_e4m3fn, torch.bfloat16))",
+              "('CutlassFp8GemmRunner', ())"
+            ],
+            "candidates": 15,
+            "margin": 0.024096,
+            "runner_up_ms": 0.082826,
+            "time_ms": 0.080877
+          }
+        ],
+        "('fp8_gemm', 'CudnnFp8GemmRunner', ((1, 16, 2688), (1, 2688, 10304), (), (), (1, -1, 10304), (-1,)), (torch.float8_e4m3fn, torch.float8_e4m3fn, torch.bfloat16))": [
+          "CudnnFp8GemmRunner",
+          [
+            10,
+            [
+              [
+                12,
+                20
+              ]
+            ]
+          ],
+          [
+            "cuda_graph_profile_replays",
+            null,
+            "l2_cache_policy",
+            "hot"
+          ],
+          {
+            "candidate_keys": [
+              "('CublasFp8GemmRunner', (torch.float8_e4m3fn, torch.float8_e4m3fn, torch.bfloat16))",
+              "('CudnnFp8GemmRunner', (torch.float8_e4m3fn, torch.float8_e4m3fn, torch.bfloat16))",
+              "('CutlassFp8GemmRunner', ())"
+            ],
+            "candidates": 15,
+            "margin": 0.018373,
+            "runner_up_ms": 0.090813,
+            "time_ms": 0.089174
+          }
+        ],
+        "('fp8_gemm', 'CudnnFp8GemmRunner', ((1, 2, 2688), (1, 2688, 10304), (), (), (1, -1, 10304), (-1,)), (torch.float8_e4m3fn, torch.float8_e4m3fn, torch.bfloat16))": [
+          "CudnnFp8GemmRunner",
+          [
+            10,
+            [
+              [
+                12,
+                18
+              ]
+            ]
+          ],
+          [
+            "cuda_graph_profile_replays",
+            null,
+            "l2_cache_policy",
+            "hot"
+          ],
+          {
+            "candidate_keys": [
+              "('CublasFp8GemmRunner', (torch.float8_e4m3fn, torch.float8_e4m3fn, torch.bfloat16))",
+              "('CudnnFp8GemmRunner', (torch.float8_e4m3fn, torch.float8_e4m3fn, torch.bfloat16))",
+              "('CutlassFp8GemmRunner', ())"
+            ],
+            "candidates": 15,
+            "margin": 0.027894,
+            "runner_up_ms": 0.083133,
+            "time_ms": 0.080877
+          }
+        ],
+        "('fp8_gemm', 'CudnnFp8GemmRunner', ((1, 4, 2688), (1, 2688, 10304), (), (), (1, -1, 10304), (-1,)), (torch.float8_e4m3fn, torch.float8_e4m3fn, torch.bfloat16))": [
+          "CudnnFp8GemmRunner",
+          [
+            10,
+            [
+              [
+                12,
+                20
+              ]
+            ]
+          ],
+          [
+            "cuda_graph_profile_replays",
+            null,
+            "l2_cache_policy",
+            "hot"
+          ],
+          {
+            "candidate_keys": [
+              "('CublasFp8GemmRunner', (torch.float8_e4m3fn, torch.float8_e4m3fn, torch.bfloat16))",
+              "('CudnnFp8GemmRunner', (torch.float8_e4m3fn, torch.float8_e4m3fn, torch.bfloat16))",
+              "('CutlassFp8GemmRunner', ())"
+            ],
+            "candidates": 15,
+            "margin": 0.009021,
+            "runner_up_ms": 0.08161,
+            "time_ms": 0.08088
+          }
+        ],
+        "('fp8_gemm', 'CudnnFp8GemmRunner', ((1, 8, 2688), (1, 2688, 10304), (), (), (1, -1, 10304), (-1,)), (torch.float8_e4m3fn, torch.float8_e4m3fn, torch.bfloat16))": [
+          "CudnnFp8GemmRunner",
+          [
+            10,
+            [
+              [
+                12,
+                20
+              ]
+            ]
+          ],
+          [
+            "cuda_graph_profile_replays",
+            null,
+            "l2_cache_policy",
+            "hot"
+          ],
+          {
+            "candidate_keys": [
+              "('CublasFp8GemmRunner', (torch.float8_e4m3fn, torch.float8_e4m3fn, torch.bfloat16))",
+              "('CudnnFp8GemmRunner', (torch.float8_e4m3fn, torch.float8_e4m3fn, torch.bfloat16))",
+              "('CutlassFp8GemmRunner', ())"
+            ],
+            "candidates": 15,
+            "margin": 0.025483,
+            "runner_up_ms": 0.082416,
+            "time_ms": 0.080368
+          }
+        ]
+      }
+    }
+  },
+  "managed_entries_written_before_warm": 42,
+  "managed_shapes": [
+    {
+      "k": 2688,
+      "m": 1,
+      "n": 10304,
+      "runner": "CudnnFp8GemmRunner",
+      "tactic": [
+        10,
+        [
+          [
+            12,
+            20
+          ]
+        ]
+      ]
+    },
+    {
+      "k": 2688,
+      "m": 2,
+      "n": 10304,
+      "runner": "CudnnFp8GemmRunner",
+      "tactic": [
+        10,
+        [
+          [
+            12,
+            18
+          ]
+        ]
+      ]
+    },
+    {
+      "k": 2688,
+      "m": 4,
+      "n": 10304,
+      "runner": "CudnnFp8GemmRunner",
+      "tactic": [
+        10,
+        [
+          [
+            12,
+            20
+          ]
+        ]
+      ]
+    },
+    {
+      "k": 2688,
+      "m": 8,
+      "n": 10304,
+      "runner": "CudnnFp8GemmRunner",
+      "tactic": [
+        10,
+        [
+          [
+            12,
+            20
+          ]
+        ]
+      ]
+    },
+    {
+      "k": 2688,
+      "m": 16,
+      "n": 10304,
+      "runner": "CudnnFp8GemmRunner",
+      "tactic": [
+        10,
+        [
+          [
+            12,
+            25
+          ]
+        ]
+      ]
+    },
+    {
+      "k": 2688,
+      "m": 32,
+      "n": 10304,
+      "runner": "CudnnFp8GemmRunner",
+      "tactic": [
+        10,
+        [
+          [
+            12,
+            25
+          ]
+        ]
+      ]
+    },
+    {
+      "k": 2688,
+      "m": 64,
+      "n": 10304,
+      "runner": "CudnnFp8GemmRunner",
+      "tactic": [
+        10,
+        [
+          [
+            12,
+            20
+          ]
+        ]
+      ]
+    },
+    {
+      "k": 2688,
+      "m": 128,
+      "n": 10304,
+      "runner": "CudnnFp8GemmRunner",
+      "tactic": [
+        10,
+        [
+          [
+            12,
+            7
+          ]
+        ]
+      ]
+    },
+    {
+      "k": 2688,
+      "m": 256,
+      "n": 10304,
+      "runner": "CudnnFp8GemmRunner",
+      "tactic": [
+        10,
+        [
+          [
+            12,
+            7
+          ]
+        ]
+      ]
+    },
+    {
+      "k": 2688,
+      "m": 512,
+      "n": 10304,
+      "runner": "CudnnFp8GemmRunner",
+      "tactic": [
+        10,
+        []
+      ]
+    },
+    {
+      "k": 2688,
+      "m": 768,
+      "n": 10304,
+      "runner": "CudnnFp8GemmRunner",
+      "tactic": [
+        10,
+        []
+      ]
+    },
+    {
+      "k": 2688,
+      "m": 1024,
+      "n": 10304,
+      "runner": "CudnnFp8GemmRunner",
+      "tactic": [
+        10,
+        [
+          [
+            12,
+            11
+          ]
+        ]
+      ]
+    },
+    {
+      "k": 2688,
+      "m": 1280,
+      "n": 10304,
+      "runner": "CudnnFp8GemmRunner",
+      "tactic": [
+        10,
+        []
+      ]
+    },
+    {
+      "k": 2688,
+      "m": 1536,
+      "n": 10304,
+      "runner": "CudnnFp8GemmRunner",
+      "tactic": [
+        10,
+        []
+      ]
+    },
+    {
+      "k": 2688,
+      "m": 1792,
+      "n": 10304,
+      "runner": "CublasFp8GemmRunner",
+      "tactic": [
+        85899345955,
+        4294967311,
+        0,
+        0,
+        558779540176897,
+        120259084316,
+        292058693646,
+        0
+      ]
+    },
+    {
+      "k": 2688,
+      "m": 2048,
+      "n": 10304,
+      "runner": "CublasFp8GemmRunner",
+      "tactic": [
+        85899345955,
+        4294967311,
+        4294967296,
+        0,
+        558779540176897,
+        120259084316,
+        292058693646,
+        0
+      ]
+    },
+    {
+      "k": 2688,
+      "m": 2560,
+      "n": 10304,
+      "runner": "CudnnFp8GemmRunner",
+      "tactic": [
+        10,
+        []
+      ]
+    },
+    {
+      "k": 2688,
+      "m": 3072,
+      "n": 10304,
+      "runner": "CudnnFp8GemmRunner",
+      "tactic": [
+        10,
+        []
+      ]
+    },
+    {
+      "k": 2688,
+      "m": 3584,
+      "n": 10304,
+      "runner": "CudnnFp8GemmRunner",
+      "tactic": [
+        10,
+        [
+          [
+            12,
+            11
+          ]
+        ]
+      ]
+    },
+    {
+      "k": 2688,
+      "m": 4096,
+      "n": 10304,
+      "runner": "CublasFp8GemmRunner",
+      "tactic": [
+        85899345955,
+        4294967311,
+        4294967296,
+        0,
+        558779540176897,
+        120259084316,
+        292058693646,
+        0
+      ]
+    },
+    {
+      "k": 2688,
+      "m": 8192,
+      "n": 10304,
+      "runner": "CudnnFp8GemmRunner",
+      "tactic": [
+        0,
+        [
+          [
+            12,
+            0
+          ]
+        ]
+      ]
+    },
+    {
+      "k": 4096,
+      "m": 1,
+      "n": 2688,
+      "runner": "CudnnFp8GemmRunner",
+      "tactic": [
+        10,
+        [
+          [
+            12,
+            21
+          ]
+        ]
+      ]
+    },
+    {
+      "k": 4096,
+      "m": 2,
+      "n": 2688,
+      "runner": "CudnnFp8GemmRunner",
+      "tactic": [
+        10,
+        [
+          [
+            12,
+            21
+          ]
+        ]
+      ]
+    },
+    {
+      "k": 4096,
+      "m": 4,
+      "n": 2688,
+      "runner": "CudnnFp8GemmRunner",
+      "tactic": [
+        10,
+        [
+          [
+            12,
+            21
+          ]
+        ]
+      ]
+    },
+    {
+      "k": 4096,
+      "m": 8,
+      "n": 2688,
+      "runner": "CudnnFp8GemmRunner",
+      "tactic": [
+        10,
+        [
+          [
+            12,
+            21
+          ]
+        ]
+      ]
+    },
+    {
+      "k": 4096,
+      "m": 16,
+      "n": 2688,
+      "runner": "CudnnFp8GemmRunner",
+      "tactic": [
+        10,
+        [
+          [
+            12,
+            18
+          ]
+        ]
+      ]
+    },
+    {
+      "k": 4096,
+      "m": 32,
+      "n": 2688,
+      "runner": "CublasFp8GemmRunner",
+      "tactic": [
+        55834574915,
+        4294967332,
+        0,
+        29,
+        558779540176897,
+        120259084316,
+        292058693646,
+        0
+      ]
+    },
+    {
+      "k": 4096,
+      "m": 64,
+      "n": 2688,
+      "runner": "CudnnFp8GemmRunner",
+      "tactic": [
+        7,
+        [
+          [
+            12,
+            24
+          ]
+        ]
+      ]
+    },
+    {
+      "k": 4096,
+      "m": 128,
+      "n": 2688,
+      "runner": "CudnnFp8GemmRunner",
+      "tactic": [
+        10,
+        [
+          [
+            12,
+            14
+          ]
+        ]
+      ]
+    },
+    {
+      "k": 4096,
+      "m": 256,
+      "n": 2688,
+      "runner": "CudnnFp8GemmRunner",
+      "tactic": [
+        10,
+        []
+      ]
+    },
+    {
+      "k": 4096,
+      "m": 512,
+      "n": 2688,
+      "runner": "CublasFp8GemmRunner",
+      "tactic": [
+        98784247843,
+        4294967312,
+        4294967296,
+        0,
+        558779540176897,
+        120259084316,
+        292058693646,
+        0
+      ]
+    },
+    {
+      "k": 4096,
+      "m": 768,
+      "n": 2688,
+      "runner": "CudnnFp8GemmRunner",
+      "tactic": [
+        10,
+        [
+          [
+            12,
+            11
+          ]
+        ]
+      ]
+    },
+    {
+      "k": 4096,
+      "m": 1024,
+      "n": 2688,
+      "runner": "CudnnFp8GemmRunner",
+      "tactic": [
+        10,
+        [
+          [
+            12,
+            11
+          ]
+        ]
+      ]
+    },
+    {
+      "k": 4096,
+      "m": 1280,
+      "n": 2688,
+      "runner": "CudnnFp8GemmRunner",
+      "tactic": [
+        10,
+        [
+          [
+            12,
+            11
+          ]
+        ]
+      ]
+    },
+    {
+      "k": 4096,
+      "m": 1536,
+      "n": 2688,
+      "runner": "CudnnFp8GemmRunner",
+      "tactic": [
+        10,
+        [
+          [
+            12,
+            11
+          ]
+        ]
+      ]
+    },
+    {
+      "k": 4096,
+      "m": 1792,
+      "n": 2688,
+      "runner": "CudnnFp8GemmRunner",
+      "tactic": [
+        10,
+        [
+          [
+            12,
+            11
+          ]
+        ]
+      ]
+    },
+    {
+      "k": 4096,
+      "m": 2048,
+      "n": 2688,
+      "runner": "CudnnFp8GemmRunner",
+      "tactic": [
+        10,
+        []
+      ]
+    },
+    {
+      "k": 4096,
+      "m": 2560,
+      "n": 2688,
+      "runner": "CublasFp8GemmRunner",
+      "tactic": [
+        85899345955,
+        4294967311,
+        0,
+        0,
+        558779540176897,
+        120259084316,
+        292058693646,
+        0
+      ]
+    },
+    {
+      "k": 4096,
+      "m": 3072,
+      "n": 2688,
+      "runner": "CublasFp8GemmRunner",
+      "tactic": [
+        85899345955,
+        4294967311,
+        4294967296,
+        0,
+        558779540176897,
+        120259084316,
+        292058693646,
+        0
+      ]
+    },
+    {
+      "k": 4096,
+      "m": 3584,
+      "n": 2688,
+      "runner": "CudnnFp8GemmRunner",
+      "tactic": [
+        0,
+        [
+          [
+            12,
+            0
+          ]
+        ]
+      ]
+    },
+    {
+      "k": 4096,
+      "m": 4096,
+      "n": 2688,
+      "runner": "CutlassFp8GemmRunner",
+      "tactic": -1
+    },
+    {
+      "k": 4096,
+      "m": 8192,
+      "n": 2688,
+      "runner": "CutlassFp8GemmRunner",
+      "tactic": -1
+    }
+  ],
+  "model": {
+    "artifacts": 61,
+    "bytes": 21583322072,
+    "repo": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-NVFP4",
+    "revision": "e8f3c7c4de75ad84fe1bcef95d38eca76214480b",
+    "shards": 52
+  },
+  "reporter_client_sha256": "9b4c5d2b55d69dca4930b896a0e52d2456b04637da2664c8500b5f67880340ba",
+  "trials": {
+    "current-cold": {
+      "concurrent": {
+        "aggregate_decode_tokens_per_s": 289.4919270972282,
+        "concurrency": 8,
+        "elapsed": 3.5372316259999934,
+        "median_request_decode_rate": 40.14004429075719,
+        "median_ttft": 0.20273829950019717
+      },
+      "health_wait_seconds": 165.052,
+      "profile": {
+        "cuda_events": 16227,
+        "families": {
+          "explicit_cudnn_or_cask": [
+            1472,
+            133166.7710000001
+          ],
+          "explicit_cutlass": [
+            407,
+            4486.820999999999
+          ],
+          "mamba_or_state_update": [
+            809,
+            7800.278000000003
+          ],
+          "marlin": [
+            3022,
+            292819.22300000023
+          ],
+          "other": [
+            9409,
+            51184.95299999995
+          ],
+          "other_gemm_or_cublas": [
+            1108,
+            58265.31699999996
+          ]
+        },
+        "top_kernels": [
+          [
+            "void marlin::Marlin<1125899906909960l, 562949953487106l, 1125899906909960l, 2814749767172868l, 256, 1, 8, 8, true, 4, 1, false>(int4 const*, int4 const*, int4*, int4*, int4 const*, int4 const*, float const*, int4 const*, int, int, int, int, int*, bool, bool, bool, int)",
+            1458,
+            104195.0
+          ],
+          [
+            "void marlin_moe_wna16::Marlin<1125899906909960l, 562949953487106l, 1125899906909960l, 2814749767172868l, 128, 1, 4, 8, true, 4, 1, false>(int4 const*, int4 const*, int4*, int4*, int4 const*, int4 const*, float const*, int4 const*, int const*, int const*, int const*, float const*, int, bool, int, int, int, int*, bool, bool, bool)",
+            736,
+            99762.7
+          ],
+          [
+            "cudnn_generated_fort_native_sm120_matMul_pointwise_pointwise_knob_20_32x32x128_0_0",
+            713,
+            87287.2
+          ],
+          [
+            "void marlin_moe_wna16::Marlin<1125899906909960l, 562949953487106l, 1125899906909960l, 2814749767172868l, 128, 1, 8, 4, true, 4, 1, false>(int4 const*, int4 const*, int4*, int4*, int4 const*, int4 const*, float const*, int4 const*, int const*, int const*, int const*, float const*, int, bool, int, int, int, int*, bool, bool, bool)",
+            736,
+            84370.5
+          ],
+          [
+            "std::enable_if<!(false), void>::type internal::gemvx::kernel<int, int, __nv_bfloat16, __nv_bfloat16, __nv_bfloat16, float, false, true, true, false, 6, false, cublasGemvParamsEx<int, cublasGemvTensorStridedBatched<__nv_bfloat16 const>, cublasGemvTensorStridedBatched<__nv_bfloat16 const>, cublasGemvTensorStridedBatched<__nv_bfloat16>, float> >(cublasGemvParamsEx<int, cublasGemvTensorStridedBatched<__nv_bfloat16 const>",
+            372,
+            51242.1
+          ],
+          [
+            "cudnn_generated_fort_native_sm120_matMul_pointwise_pointwise_knob_21_16x128x64_0_0",
+            713,
+            40619.7
+          ],
+          [
+            "triton_poi_fused_pow_relu_0",
+            736,
+            13194.6
+          ],
+          [
+            "void flashinfer::mamba::selective_state_update_kernel_simple<__nv_bfloat16, __nv_bfloat16, float, float, int, void, 64, 128, 4, 4, 0>(flashinfer::mamba::SelectiveStateUpdateParams)",
+            713,
+            7621.0
+          ]
+        ],
+        "unique_kernels": 72
+      },
+      "profile_request": {
+        "completion_tokens": 32,
+        "content_chars": 0,
+        "decode_s": 0.3851632379992225,
+        "decode_tok_s": 80.4853551471664,
+        "finish_reason": "length",
+        "prompt_tokens": 93,
+        "reasoning_chars": 97,
+        "ttft_s": 0.08212957700015977
+      },
+      "single": {
+        "runs": [
+          {
+            "acceptance": null,
+            "completion_tokens": 512,
+            "content_chars": 0,
+            "decode_s": 6.309893532999922,
+            "decode_tok_s": 80.98393377440308,
+            "finish_reason": "length",
+            "prompt_tokens": 88,
+            "reasoning_chars": 1577,
+            "run": 1,
+            "ttft_s": 0.07768446600130119
+          },
+          {
+            "acceptance": null,
+            "completion_tokens": 512,
+            "content_chars": 0,
+            "decode_s": 6.320280048999848,
+            "decode_tok_s": 80.85084775331484,
+            "finish_reason": "length",
+            "prompt_tokens": 89,
+            "reasoning_chars": 1533,
+            "run": 2,
+            "ttft_s": 0.0773425289989973
+          },
+          {
+            "acceptance": null,
+            "completion_tokens": 512,
+            "content_chars": 0,
+            "decode_s": 6.320653507000316,
+            "decode_tok_s": 80.84607065298738,
+            "finish_reason": "length",
+            "prompt_tokens": 91,
+            "reasoning_chars": 1655,
+            "run": 3,
+            "ttft_s": 0.07819009800005006
+          },
+          {
+            "acceptance": null,
+            "completion_tokens": 512,
+            "content_chars": 0,
+            "decode_s": 6.451253806999375,
+            "decode_tok_s": 79.20940878896806,
+            "finish_reason": "length",
+            "prompt_tokens": 88,
+            "reasoning_chars": 1595,
+            "run": 4,
+            "ttft_s": 0.07732051300081366
+          },
+          {
+            "acceptance": null,
+            "completion_tokens": 512,
+            "content_chars": 0,
+            "decode_s": 6.352562459000183,
+            "decode_tok_s": 80.43998044852366,
+            "finish_reason": "length",
+            "prompt_tokens": 91,
+            "reasoning_chars": 1530,
+            "run": 5,
+            "ttft_s": 0.09829861300022458
+          }
+        ],
+        "summary": {
+          "decode_tok_s": {
+            "max": 80.98393377440308,
+            "median": 80.84607065298738,
+            "min": 79.20940878896806
+          },
+          "ttft_s": {
+            "max": 0.09829861300022458,
+            "median": 0.07768446600130119,
+            "min": 0.07732051300081366
+          }
+        },
+        "warnings": []
+      },
+      "sm_clock_mhz_range": [
+        208.0,
+        2502.0
+      ],
+      "temperature_c_range": [
+        44.0,
+        65.0
+      ],
+      "vllm": "0.35.0rc1.dev111+g3d7020db2",
+      "warning_counts": {
+        "config_cache_hit_log_lines": {},
+        "fallback_log_lines": 0,
+        "fp8_tuning_progress_starts": 2,
+        "interesting_cache_messages": [
+          "Skipping FlashInfer autotuning for ops ('trtllm_batch_decode_mla',)",
+          "Using FlashInfer managed autotune cache (root=/tuning). Pass --disable-flashinfer-autotune to skip autotuning."
+        ],
+        "managed_selected": true
+      }
+    },
+    "current-legacy": {
+      "concurrent": {
+        "aggregate_decode_tokens_per_s": 322.9952051928708,
+        "concurrency": 8,
+        "elapsed": 3.1703257000008307,
+        "median_request_decode_rate": 44.955785271439,
+        "median_ttft": 0.1904716165008722
+      },
+      "health_wait_seconds": 99.038,
+      "profile": {
+        "cuda_events": 16227,
+        "families": {
+          "explicit_cudnn_or_cask": [
+            1472,
+            135106.82699999996
+          ],
+          "explicit_cutlass": [
+            407,
+            4397.3589999999995
+          ],
+          "mamba_or_state_update": [
+            809,
+            7730.670000000002
+          ],
+          "marlin": [
+            3022,
+            297580.5370000001
+          ],
+          "other": [
+            9409,
+            50722.45700000001
+          ],
+          "other_gemm_or_cublas": [
+            1108,
+            59820.06499999994
+          ]
+        },
+        "top_kernels": [
+          [
+            "void marlin::Marlin<1125899906909960l, 562949953487106l, 1125899906909960l, 2814749767172868l, 256, 1, 8, 8, true, 4, 1, false>(int4 const*, int4 const*, int4*, int4*, int4 const*, int4 const*, float const*, int4 const*, int, int, int, int, int*, bool, bool, bool, int)",
+            1458,
+            107551.9
+          ],
+          [
+            "void marlin_moe_wna16::Marlin<1125899906909960l, 562949953487106l, 1125899906909960l, 2814749767172868l, 128, 1, 4, 8, true, 4, 1, false>(int4 const*, int4 const*, int4*, int4*, int4 const*, int4 const*, float const*, int4 const*, int const*, int const*, int const*, float const*, int, bool, int, int, int, int*, bool, bool, bool)",
+            736,
+            99775.8
+          ],
+          [
+            "cudnn_generated_fort_native_sm120_matMul_pointwise_pointwise_knob_20_32x32x128_0_0",
+            713,
+            88961.6
+          ],
+          [
+            "void marlin_moe_wna16::Marlin<1125899906909960l, 562949953487106l, 1125899906909960l, 2814749767172868l, 128, 1, 8, 4, true, 4, 1, false>(int4 const*, int4 const*, int4*, int4*, int4 const*, int4 const*, float const*, int4 const*, int const*, int const*, int const*, float const*, int, bool, int, int, int, int*, bool, bool, bool)",
+            736,
+            85894.6
+          ],
+          [
+            "std::enable_if<!(false), void>::type internal::gemvx::kernel<int, int, __nv_bfloat16, __nv_bfloat16, __nv_bfloat16, float, false, true, true, false, 6, false, cublasGemvParamsEx<int, cublasGemvTensorStridedBatched<__nv_bfloat16 const>, cublasGemvTensorStridedBatched<__nv_bfloat16 const>, cublasGemvTensorStridedBatched<__nv_bfloat16>, float> >(cublasGemvParamsEx<int, cublasGemvTensorStridedBatched<__nv_bfloat16 const>",
+            372,
+            52773.4
+          ],
+          [
+            "cudnn_generated_fort_native_sm120_matMul_pointwise_pointwise_knob_21_16x128x64_0_0",
+            713,
+            41056.8
+          ],
+          [
+            "triton_poi_fused_pow_relu_0",
+            736,
+            13186.6
+          ],
+          [
+            "void vllm::moe::single_group_topk::detail::single_group_topk_warp_kernel<float, float, int, (vllm::moe::ScoringFunc)1, 128, 8>(float const*, float*, int*, float const*, bool const*, long, long, long, bool, float, bool)",
+            736,
+            7674.0
+          ]
+        ],
+        "unique_kernels": 71
+      },
+      "profile_request": {
+        "completion_tokens": 32,
+        "content_chars": 0,
+        "decode_s": 0.39049257799888437,
+        "decode_tok_s": 79.38691218886257,
+        "finish_reason": "length",
+        "prompt_tokens": 88,
+        "reasoning_chars": 97,
+        "ttft_s": 0.08185746900016966
+      },
+      "single": {
+        "runs": [
+          {
+            "acceptance": null,
+            "completion_tokens": 512,
+            "content_chars": 0,
+            "decode_s": 6.4143143219989724,
+            "decode_tok_s": 79.66556896774443,
+            "finish_reason": "length",
+            "prompt_tokens": 92,
+            "reasoning_chars": 1601,
+            "run": 1,
+            "ttft_s": 0.08009631900131353
+          },
+          {
+            "acceptance": null,
+            "completion_tokens": 512,
+            "content_chars": 0,
+            "decode_s": 6.4224230050003825,
+            "decode_tok_s": 79.56498654824583,
+            "finish_reason": "length",
+            "prompt_tokens": 91,
+            "reasoning_chars": 1478,
+            "run": 2,
+            "ttft_s": 0.08079568100038159
+          },
+          {
+            "acceptance": null,
+            "completion_tokens": 512,
+            "content_chars": 0,
+            "decode_s": 6.42642227900069,
+            "decode_tok_s": 79.51547187768381,
+            "finish_reason": "length",
+            "prompt_tokens": 91,
+            "reasoning_chars": 1520,
+            "run": 3,
+            "ttft_s": 0.0794793059994845
+          },
+          {
+            "acceptance": null,
+            "completion_tokens": 512,
+            "content_chars": 0,
+            "decode_s": 6.470264311001301,
+            "decode_tok_s": 78.97668092648915,
+            "finish_reason": "length",
+            "prompt_tokens": 91,
+            "reasoning_chars": 1564,
+            "run": 4,
+            "ttft_s": 0.07839097899886838
+          },
+          {
+            "acceptance": null,
+            "completion_tokens": 512,
+            "content_chars": 0,
+            "decode_s": 6.43077851399903,
+            "decode_tok_s": 79.46160778008674,
+            "finish_reason": "length",
+            "prompt_tokens": 93,
+            "reasoning_chars": 1569,
+            "run": 5,
+            "ttft_s": 0.07829372900050657
+          }
+        ],
+        "summary": {
+          "decode_tok_s": {
+            "max": 79.66556896774443,
+            "median": 79.51547187768381,
+            "min": 78.97668092648915
+          },
+          "ttft_s": {
+            "max": 0.08079568100038159,
+            "median": 0.0794793059994845,
+            "min": 0.07829372900050657
+          }
+        },
+        "warnings": []
+      },
+      "sm_clock_mhz_range": [
+        208.0,
+        2502.0
+      ],
+      "temperature_c_range": [
+        53.0,
+        72.0
+      ],
+      "vllm": "0.35.0rc1.dev111+g3d7020db2",
+      "warning_counts": {
+        "config_cache_hit_log_lines": {},
+        "fallback_log_lines": 0,
+        "fp8_tuning_progress_starts": 2,
+        "interesting_cache_messages": [
+          "Skipping FlashInfer autotuning for ops ('trtllm_batch_decode_mla',)",
+          "FlashInfer autotune cache file: /tuning/14862426a3e207bd0736a82185965b1f2402aadac21fdc77fe9226af0abba8ab/autotune_configs_dp0_rank0.json. Pass --disable-flashinfer-autotune to skip autotuning."
+        ],
+        "managed_selected": false
+      }
+    },
+    "current-warm": {
+      "concurrent": {
+        "aggregate_decode_tokens_per_s": 290.73716753220947,
+        "concurrency": 8,
+        "elapsed": 3.5220815030006634,
+        "median_request_decode_rate": 42.015998439552874,
+        "median_ttft": 0.32516923250113905
+      },
+      "health_wait_seconds": 75.027,
+      "profile": {
+        "cuda_events": 16227,
+        "families": {
+          "explicit_cudnn_or_cask": [
+            1472,
+            135970.06299999997
+          ],
+          "explicit_cutlass": [
+            407,
+            4427.619
+          ],
+          "mamba_or_state_update": [
+            809,
+            8067.022000000003
+          ],
+          "marlin": [
+            3022,
+            297492.96500000043
+          ],
+          "other": [
+            9409,
+            50829.32599999997
+          ],
+          "other_gemm_or_cublas": [
+            1108,
+            59261.99100000004
+          ]
+        },
+        "top_kernels": [
+          [
+            "void marlin::Marlin<1125899906909960l, 562949953487106l, 1125899906909960l, 2814749767172868l, 256, 1, 8, 8, true, 4, 1, false>(int4 const*, int4 const*, int4*, int4*, int4 const*, int4 const*, float const*, int4 const*, int, int, int, int, int*, bool, bool, bool, int)",
+            1458,
+            106468.3
+          ],
+          [
+            "void marlin_moe_wna16::Marlin<1125899906909960l, 562949953487106l, 1125899906909960l, 2814749767172868l, 128, 1, 4, 8, true, 4, 1, false>(int4 const*, int4 const*, int4*, int4*, int4 const*, int4 const*, float const*, int4 const*, int const*, int const*, int const*, float const*, int, bool, int, int, int, int*, bool, bool, bool)",
+            736,
+            100485.6
+          ],
+          [
+            "cudnn_generated_fort_native_sm120_matMul_pointwise_pointwise_knob_20_32x32x128_0_0",
+            713,
+            89803.7
+          ],
+          [
+            "void marlin_moe_wna16::Marlin<1125899906909960l, 562949953487106l, 1125899906909960l, 2814749767172868l, 128, 1, 8, 4, true, 4, 1, false>(int4 const*, int4 const*, int4*, int4*, int4 const*, int4 const*, float const*, int4 const*, int const*, int const*, int const*, float const*, int, bool, int, int, int, int*, bool, bool, bool)",
+            736,
+            85862.0
+          ],
+          [
+            "std::enable_if<!(false), void>::type internal::gemvx::kernel<int, int, __nv_bfloat16, __nv_bfloat16, __nv_bfloat16, float, false, true, true, false, 6, false, cublasGemvParamsEx<int, cublasGemvTensorStridedBatched<__nv_bfloat16 const>, cublasGemvTensorStridedBatched<__nv_bfloat16 const>, cublasGemvTensorStridedBatched<__nv_bfloat16>, float> >(cublasGemvParamsEx<int, cublasGemvTensorStridedBatched<__nv_bfloat16 const>",
+            372,
+            52317.8
+          ],
+          [
+            "cudnn_generated_fort_native_sm120_matMul_pointwise_pointwise_knob_21_16x128x64_0_0",
+            713,
+            41044.4
+          ],
+          [
+            "triton_poi_fused_pow_relu_0",
+            736,
+            12651.6
+          ],
+          [
+            "void vllm::moe::single_group_topk::detail::single_group_topk_warp_kernel<float, float, int, (vllm::moe::ScoringFunc)1, 128, 8>(float const*, float*, int*, float const*, bool const*, long, long, long, bool, float, bool)",
+            736,
+            8005.7
+          ]
+        ],
+        "unique_kernels": 72
+      },
+      "profile_request": {
+        "completion_tokens": 32,
+        "content_chars": 0,
+        "decode_s": 0.3899432969992631,
+        "decode_tok_s": 79.49873799230502,
+        "finish_reason": "length",
+        "prompt_tokens": 89,
+        "reasoning_chars": 97,
+        "ttft_s": 0.08123217300089891
+      },
+      "single": {
+        "runs": [
+          {
+            "acceptance": null,
+            "completion_tokens": 512,
+            "content_chars": 0,
+            "decode_s": 6.396544797000388,
+            "decode_tok_s": 79.88687896622402,
+            "finish_reason": "length",
+            "prompt_tokens": 88,
+            "reasoning_chars": 1508,
+            "run": 1,
+            "ttft_s": 0.07823861399992893
+          },
+          {
+            "acceptance": null,
+            "completion_tokens": 512,
+            "content_chars": 0,
+            "decode_s": 6.4081331830002455,
+            "decode_tok_s": 79.74241255715494,
+            "finish_reason": "length",
+            "prompt_tokens": 92,
+            "reasoning_chars": 1632,
+            "run": 2,
+            "ttft_s": 0.07805758999893442
+          },
+          {
+            "acceptance": null,
+            "completion_tokens": 512,
+            "content_chars": 0,
+            "decode_s": 6.401774915000715,
+            "decode_tok_s": 79.82161303463181,
+            "finish_reason": "length",
+            "prompt_tokens": 88,
+            "reasoning_chars": 1631,
+            "run": 3,
+            "ttft_s": 0.07984392899925297
+          },
+          {
+            "acceptance": null,
+            "completion_tokens": 512,
+            "content_chars": 0,
+            "decode_s": 6.416586585999539,
+            "decode_tok_s": 79.6373575188652,
+            "finish_reason": "length",
+            "prompt_tokens": 93,
+            "reasoning_chars": 1583,
+            "run": 4,
+            "ttft_s": 0.08092380299967772
+          },
+          {
+            "acceptance": null,
+            "completion_tokens": 512,
+            "content_chars": 0,
+            "decode_s": 6.416592278999815,
+            "decode_tok_s": 79.63728686212427,
+            "finish_reason": "length",
+            "prompt_tokens": 91,
+            "reasoning_chars": 1505,
+            "run": 5,
+            "ttft_s": 0.08017954600109078
+          }
+        ],
+        "summary": {
+          "decode_tok_s": {
+            "max": 79.88687896622402,
+            "median": 79.74241255715494,
+            "min": 79.63728686212427
+          },
+          "ttft_s": {
+            "max": 0.08092380299967772,
+            "median": 0.07984392899925297,
+            "min": 0.07805758999893442
+          }
+        },
+        "warnings": []
+      },
+      "sm_clock_mhz_range": [
+        208.0,
+        2502.0
+      ],
+      "temperature_c_range": [
+        52.0,
+        66.0
+      ],
+      "vllm": "0.35.0rc1.dev111+g3d7020db2",
+      "warning_counts": {
+        "config_cache_hit_log_lines": {
+          "CublasFp8GemmRunner (managed cache)": 1,
+          "CudnnFp8GemmRunner (managed cache)": 1,
+          "CutlassFp8GemmRunner (managed cache)": 1
+        },
+        "fallback_log_lines": 0,
+        "fp8_tuning_progress_starts": 0,
+        "interesting_cache_messages": [
+          "Skipping FlashInfer autotuning for ops ('trtllm_batch_decode_mla',)",
+          "Using FlashInfer managed autotune cache (root=/tuning). Pass --disable-flashinfer-autotune to skip autotuning."
+        ],
+        "managed_selected": true
+      }
+    },
+    "historical-fast": {
+      "concurrent": {
+        "aggregate_decode_tokens_per_s": 278.4436560219242,
+        "concurrency": 8,
+        "elapsed": 3.677584235998438,
+        "median_request_decode_rate": 41.68765139841827,
+        "median_ttft": 0.38924360449982487
+      },
+      "health_wait_seconds": 210.07,
+      "profile": {
+        "cuda_events": 17689,
+        "families": {
+          "explicit_cudnn_or_cask": [
+            1472,
+            138388.24000000005
+          ],
+          "explicit_cutlass": [
+            407,
+            4711.386000000001
+          ],
+          "mamba_or_state_update": [
+            713,
+            8038.744000000003
+          ],
+          "marlin": [
+            3022,
+            296644.8060000001
+          ],
+          "other": [
+            10967,
+            48988.069
+          ],
+          "other_gemm_or_cublas": [
+            1108,
+            60609.44899999995
+          ]
+        },
+        "top_kernels": [
+          [
+            "void marlin::Marlin<1125899906909960l, 562949953487106l, 1125899906909960l, 2814749767172868l, 256, 1, 8, 8, true, 4, 1, false>(int4 const*, int4 const*, int4*, int4*, int4 const*, float const*, int4 const*, float const*, int4 const*, int const*, int, int, int, int, int, int*, bool, bool, bool, int)",
+            1458,
+            103177.8
+          ],
+          [
+            "void marlin_moe_wna16::Marlin<1125899906909960l, 562949953487106l, 1125899906909960l, 2814749767172868l, 128, 1, 4, 8, true, 4, 1, false>(int4 const*, int4 const*, int4*, int4*, int4 const*, float const*, int4 const*, float const*, int4 const*, int const*, int const*, int const*, int const*, float const*, int, bool, int, int, int, int, int*, bool, bool, bool)",
+            736,
+            99672.4
+          ],
+          [
+            "cudnn_generated_fort_native_sm120_matMul_pointwise_pointwise_knob_18_16x64x128_0_0",
+            713,
+            91499.4
+          ],
+          [
+            "void marlin_moe_wna16::Marlin<1125899906909960l, 562949953487106l, 1125899906909960l, 2814749767172868l, 128, 1, 8, 4, true, 4, 1, false>(int4 const*, int4 const*, int4*, int4*, int4 const*, float const*, int4 const*, float const*, int4 const*, int const*, int const*, int const*, int const*, float const*, int, bool, int, int, int, int, int*, bool, bool, bool)",
+            736,
+            88074.5
+          ],
+          [
+            "std::enable_if<!(false), void>::type internal::gemvx::kernel<int, int, __nv_bfloat16, __nv_bfloat16, __nv_bfloat16, float, false, true, true, false, 6, false, cublasGemvParamsEx<int, cublasGemvTensorStridedBatched<__nv_bfloat16 const>, cublasGemvTensorStridedBatched<__nv_bfloat16 const>, cublasGemvTensorStridedBatched<__nv_bfloat16>, float> >(cublasGemvParamsEx<int, cublasGemvTensorStridedBatched<__nv_bfloat16 const>",
+            372,
+            53557.0
+          ],
+          [
+            "cudnn_generated_fort_native_sm120_matMul_pointwise_pointwise_knob_21_16x128x64_0_0",
+            713,
+            41326.2
+          ],
+          [
+            "triton_poi_fused_pow_relu_0",
+            736,
+            10377.2
+          ],
+          [
+            "void flashinfer::mamba::selective_state_update_kernel_simple<__nv_bfloat16, __nv_bfloat16, float, float, int, void, 64, 128, 4, 4, 0>(flashinfer::mamba::SelectiveStateUpdateParams)",
+            713,
+            8038.7
+          ]
+        ],
+        "unique_kernels": 65
+      },
+      "profile_request": {
+        "completion_tokens": 32,
+        "content_chars": 0,
+        "decode_s": 0.407641956999214,
+        "decode_tok_s": 76.04712779862298,
+        "finish_reason": "length",
+        "prompt_tokens": 91,
+        "reasoning_chars": 97,
+        "ttft_s": 0.08880566700099735
+      },
+      "single": {
+        "runs": [
+          {
+            "acceptance": null,
+            "completion_tokens": 512,
+            "content_chars": 0,
+            "decode_s": 6.541562072001398,
+            "decode_tok_s": 78.11589867611835,
+            "finish_reason": "length",
+            "prompt_tokens": 91,
+            "reasoning_chars": 1622,
+            "run": 1,
+            "ttft_s": 0.08637816800001019
+          },
+          {
+            "acceptance": null,
+            "completion_tokens": 512,
+            "content_chars": 0,
+            "decode_s": 6.565249200000835,
+            "decode_tok_s": 77.83405997748494,
+            "finish_reason": "length",
+            "prompt_tokens": 89,
+            "reasoning_chars": 1656,
+            "run": 2,
+            "ttft_s": 0.1313780169984966
+          },
+          {
+            "acceptance": null,
+            "completion_tokens": 512,
+            "content_chars": 0,
+            "decode_s": 6.571534837999934,
+            "decode_tok_s": 77.75961211453067,
+            "finish_reason": "length",
+            "prompt_tokens": 88,
+            "reasoning_chars": 1528,
+            "run": 3,
+            "ttft_s": 0.12929171300129383
+          },
+          {
+            "acceptance": null,
+            "completion_tokens": 512,
+            "content_chars": 0,
+            "decode_s": 6.587266028000158,
+            "decode_tok_s": 77.57391273221974,
+            "finish_reason": "length",
+            "prompt_tokens": 91,
+            "reasoning_chars": 1484,
+            "run": 4,
+            "ttft_s": 0.0878347580000991
+          },
+          {
+            "acceptance": null,
+            "completion_tokens": 512,
+            "content_chars": 0,
+            "decode_s": 6.599606672998561,
+            "decode_tok_s": 77.42885679698011,
+            "finish_reason": "length",
+            "prompt_tokens": 91,
+            "reasoning_chars": 1591,
+            "run": 5,
+            "ttft_s": 0.08814822800013644
+          }
+        ],
+        "summary": {
+          "decode_tok_s": {
+            "max": 78.11589867611835,
+            "median": 77.75961211453067,
+            "min": 77.42885679698011
+          },
+          "ttft_s": {
+            "max": 0.1313780169984966,
+            "median": 0.08814822800013644,
+            "min": 0.08637816800001019
+          }
+        },
+        "warnings": []
+      },
+      "sm_clock_mhz_range": [
+        208.0,
+        2502.0
+      ],
+      "temperature_c_range": [
+        52.0,
+        67.0
+      ],
+      "vllm": "0.28.0",
+      "warning_counts": {
+        "config_cache_hit_log_lines": {},
+        "fallback_log_lines": 0,
+        "fp8_tuning_progress_starts": 2,
+        "interesting_cache_messages": [
+          "FlashInfer autotune cache file: /tuning/6a1a374db5d36c31c22737c85adab4f5bdeab245767874766f53a873de41da7d/autotune_configs.json"
+        ],
+        "managed_selected": false
+      }
+    }
+  }
+}
