@@ -694,12 +694,15 @@ def wait_for_completion_or_failure(
             for sentinel in ready_sentinels:
                 proc = sentinel_to_proc.pop(sentinel)
 
-                # Check if process exited with error
-                if proc is not None and proc.exitcode != 0:
-                    raise RuntimeError(
-                        f"Process {proc.name} (PID: {proc.pid}) "
-                        f"died with exit code {proc.exitcode}"
-                    )
+                if proc is not None:
+                    # The sentinel can be readable before the exit status is available.
+                    proc.join()
+                    exitcode = proc.exitcode
+                    if exitcode != 0:
+                        raise RuntimeError(
+                            f"Process {proc.name} (PID: {proc.pid}) "
+                            f"died with exit code {exitcode}"
+                        )
                 if engine_manager and engine_manager.failed_proc_name is not None:
                     raise RuntimeError(
                         f"Engine core process {engine_manager.failed_proc_name} "

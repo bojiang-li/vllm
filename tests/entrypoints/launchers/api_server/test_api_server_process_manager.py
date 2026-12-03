@@ -9,7 +9,7 @@ import sys
 import threading
 import time
 from types import SimpleNamespace
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 import pytest
 import zmq
@@ -287,6 +287,24 @@ def test_wait_for_completion_or_failure(api_server_args):
     finally:
         manager.shutdown()
         time.sleep(0.2)
+
+
+@pytest.mark.parametrize("exitcode", [0, 7])
+def test_ready_sentinel_with_pending_exit_status(exitcode):
+    # A ready sentinel need not have a waitable exit status yet.
+    reader, writer = multiprocessing.Pipe(duplex=False)
+    writer.close()
+    with reader:
+        proc = Mock(sentinel=reader, pid=123, exitcode=None)
+        proc.name = "ApiServer_0"
+        proc.join.side_effect = lambda: setattr(proc, "exitcode", exitcode)
+        manager = SimpleNamespace(processes=[proc])
+
+        if exitcode:
+            with pytest.raises(RuntimeError, match=f"died with exit code {exitcode}"):
+                wait_for_completion_or_failure(manager)
+        else:
+            wait_for_completion_or_failure(manager)
 
 
 @pytest.mark.timeout(30)
