@@ -20,6 +20,7 @@ from vllm.v1.kv_cache_interface import (
     AttentionSpec,
     KVCacheGroupRole,
     KVCacheSpec,
+    MambaSpec,
     MLAAttentionSpec,
 )
 from vllm.v1.kv_offload.config import (
@@ -70,6 +71,19 @@ def get_sliding_window_size_in_chunks(
 
     assert issubclass(kv_cache_group.manager_cls, FullAttentionManager)
     return None
+
+
+def _mixed_page_sizes(group: "KVCacheGroup", layout: str | None) -> tuple[int, ...]:
+    sizes = []
+    for spec in group.kv_cache_specs.values():
+        if isinstance(spec, AttentionSpec):
+            heads = spec.num_kv_heads if layout == "LHBNC" else 1
+            sizes.extend([spec.unpadded_page_size_bytes // heads] * heads)
+        elif isinstance(spec, MambaSpec):
+            sizes.append(spec.real_page_size_bytes)
+        else:
+            sizes.append(spec.page_size_bytes)
+    return tuple(sizes) if len(set(sizes)) > 1 else ()
 
 
 def build_offloading_config(
@@ -143,11 +157,30 @@ def build_offloading_config(
                 f"'blocks_per_chunk' to express the chunk size in blocks."
             )
 
+    # The worker registers an interleaved allocation as one data reference for
+    # every group, so layer widths cannot overlap in its direct files.
+    attention_pages = {
+        name: spec.page_size_bytes
+        for _, group in selected_groups
+        for name, spec in group.kv_cache_specs.items()
+        if isinstance(spec, AttentionSpec)
+    }
+    packed = kv_cache_config.hisparse_host_num_blocks is None and any(
+        tensor.block_stride > attention_pages[name]
+        for tensor in kv_cache_config.kv_cache_tensors
+        for name in tensor.layers
+        if name in attention_pages
+    )
     groups = tuple(
         OffloadingGroupConfig(
             group_id=group_id,
             tokens_per_block=tokens_per_block,
             layer_names=tuple(group.layer_names),
+            mixed_page_sizes=(
+                ()
+                if packed
+                else _mixed_page_sizes(group, vllm_config.cache_config.kv_cache_layout)
+            ),
             sliding_window_size_in_chunks=get_sliding_window_size_in_chunks(
                 group, tokens_per_block * blocks_per_chunk
             ),

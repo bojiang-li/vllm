@@ -64,6 +64,8 @@ class OffloadingGroupConfig:
     # Chunks of this group the tier keeps for one request, or None when
     # attention reaches back without a bound (a full layer).
     sliding_window_size_in_chunks: int | None = None
+    # Unpadded sizes in device data-reference order, when they differ.
+    mixed_page_sizes: tuple[int, ...] = ()
 
 
 @dataclass(frozen=True, slots=True)

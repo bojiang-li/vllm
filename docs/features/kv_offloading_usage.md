@@ -114,6 +114,8 @@ Secondary tiers are not supported yet on engines whose workers span several node
 
 Set `spec_name` to `"FSOffloadingSpec"` to transfer blocks directly between GPU memory and files under `root_dir`. The worker backend is selected by `fs_backend`; the only backend is `gds`, which uses NVIDIA GPUDirect Storage (cuFile) and requires an NVIDIA GPU, `libcufile`, and a GDS-capable filesystem.
 
+Direct storage rebuilds files for groups whose transfer regions have different page sizes. Earlier versions could write overlapping regions in those files. Other groups keep their existing paths.
+
 ```bash
 vllm serve <model> \
   --kv-transfer-config '{

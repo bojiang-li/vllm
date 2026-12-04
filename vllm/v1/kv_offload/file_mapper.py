@@ -47,6 +47,7 @@ class FileMapper:
         if parallel_agnostic:
             tp_size = pp_size = pcp_size = dcp_size = 1
             rank = 0
+        self._group_suffixes: dict[int, str] = {}
         self.rank: int = rank
         self.fields: dict = {
             "model_name": model_name,
@@ -80,6 +81,7 @@ class FileMapper:
         offloading_spec: OffloadingSpec,
         blocks_per_file: int = 1,
         parallel_agnostic: bool = False,
+        direct_fs: bool = False,
     ) -> "FileMapper":
         """Build a FileMapper from an OffloadingSpec."""
         config = offloading_spec.config
@@ -95,7 +97,7 @@ class FileMapper:
         if config.canonical_layout:
             assert config.kv_cache_layout is not None
             canonical_format = canonical_format_id(config.kv_cache_layout)
-        return cls(
+        mapper = cls(
             root_dir=root_dir,
             model_name=config.model.name,
             tokens_per_hash=config.cache.tokens_per_hash,
@@ -115,14 +117,24 @@ class FileMapper:
             canonical_format=canonical_format,
         )
 
+        if direct_fs:
+            for group in config.groups:
+                if group.mixed_page_sizes:
+                    # Older direct files can overlap. Keep other groups' paths.
+                    layout = json.dumps(group.mixed_page_sizes).encode()
+                    digest = hashlib.sha256(layout).hexdigest()[:_BASE_PATH_HASH_LEN]
+                    mapper._group_suffixes[group.group_id] = f"_{digest}"
+        return mapper
+
     def get_file_name(self, key: OffloadKey) -> str:
         """Map an OffloadKey to <base>_r<rank>/<hhh>/<hh>_g<group_idx>/<hash>.bin."""
         hash_hex = get_offload_block_hash(key).hex()
         group_idx = get_offload_group_idx(key)
+        suffix = self._group_suffixes.get(group_idx, "")
         subfolder1, subfolder2 = hash_hex[:3], hash_hex[3:5]
         return (
             f"{self.base_path}_r{self.rank}"
-            f"/{subfolder1}/{subfolder2}_g{group_idx}/{hash_hex}.bin"
+            f"/{subfolder1}/{subfolder2}_g{group_idx}{suffix}/{hash_hex}.bin"
         )
 
     def get_run_config(self) -> dict:
